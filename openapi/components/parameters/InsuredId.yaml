@@ -1,0 +1,6 @@
+name: insuredId
+in: path
+required: true
+description: ID del asegurado
+schema:
+  type: string

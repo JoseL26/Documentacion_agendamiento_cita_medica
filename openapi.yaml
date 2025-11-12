@@ -1,0 +1,67 @@
+openapi: 3.0.0
+info:
+  title: Appointment API
+  version: 1.0.0
+  description: API para gestionar citas (appointments).
+servers:
+  - url: https://0mtd27yp4h.execute-api.us-east-1.amazonaws.com
+paths:
+  /appointment:
+    post:
+      summary: Crear una cita
+      description: Crea una nueva cita con los datos proporcionados en el body.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                var1:
+                  type: string
+                  description: Primer parámetro requerido
+                var2:
+                  type: string
+                  description: Segundo parámetro requerido
+                var3:
+                  type: string
+                  description: Tercer parámetro requerido
+              required: [var1, var2, var3]
+            example:
+              var1: "valor1"
+              var2: "valor2"
+              var3: "valor3"
+      responses:
+        '200':
+          description: Cita creada correctamente
+          content:
+            application/json:
+              example:
+                appointmentId: "12345"
+                status: "created"
+                message: "Cita creada correctamente"
+        '400':
+          description: Solicitud inválida
+  /appointment/{insuredId}:
+    get:
+      summary: Obtener cita por insuredId
+      description: Obtiene la información de la cita para el insuredId proporcionado.
+      parameters:
+        - in: path
+          name: insuredId
+          required: true
+          schema:
+            type: string
+          description: ID del asegurado
+      responses:
+        '200':
+          description: Datos de la cita
+          content:
+            application/json:
+              example:
+                appointmentId: "12345"
+                insuredId: "abcde"
+                date: "2025-11-11T10:00:00Z"
+                status: "confirmed"
+        '404':
+          description: Cita no encontrada

@@ -1,0 +1,32 @@
+
+openapi: 3.0.0
+info:
+  title: Appointment API
+  version: 1.0.0
+  description: API para gestionar citas (appointments).
+  contact:
+    name: Equipo de Desarrollo
+    email: contacto@ejemplo.com
+tags:
+  - name: Appointment
+    description: Operaciones relacionadas con citas (appointments)
+servers:
+  - url: https://0mtd27yp4h.execute-api.us-east-1.amazonaws.com
+paths:
+  /appointment:
+    $ref: './paths/appointment.yaml'
+  /appointment/{insuredId}:
+    $ref: './paths/appointment-insuredId.yaml'
+    
+components:
+  securitySchemes:
+    sigv4:
+      description: Autenticación a través de API Key.
+      type: apiKey
+      name: Authorization
+      in: header
+    api_key:
+      description: Código único del Cliente.
+      type: "apiKey"
+      name: "x-api-key"
+      in: "header"

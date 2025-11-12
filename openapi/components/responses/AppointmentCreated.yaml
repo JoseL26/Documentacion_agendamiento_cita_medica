@@ -1,0 +1,7 @@
+description: Cita creada correctamente
+content:
+  application/json:
+    example:
+      appointmentId: "12345"
+      status: "created"
+      message: "Cita creada correctamente"

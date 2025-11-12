@@ -1,0 +1,11 @@
+description: Not Found
+content:
+  application/json:
+    schema:
+      $ref: ../../schemas/StandardResponseError.yaml
+    example:
+      error:
+        httpStatus: 404
+        code: NOT_FOUND
+        message: Recurso no encontrado
+        details: null

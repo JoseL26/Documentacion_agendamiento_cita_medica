@@ -1,0 +1,29 @@
+description: Datos necesarios para crear una cita.
+required: true
+content:
+  application/json:
+    schema:
+      type: object
+      properties:
+        insuredId:
+          type: string
+          description: ID del asegurado
+        scheduleId:
+          type: integer
+          description: ID del horario
+        countryISO:
+          type: string
+          description: Código ISO del país
+        status:
+          type: string
+          description: Estado de la cita
+      required:
+        - insuredId
+        - scheduleId
+        - countryISO
+        - status
+    example:
+      insuredId: "12345"
+      scheduleId: 1
+      countryISO: "PE"
+      status: "pending"

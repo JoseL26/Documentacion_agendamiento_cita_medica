@@ -1,0 +1,22 @@
+
+post:
+  summary: Crear una cita
+  description: |
+    Crea una nueva cita (appointment) para un asegurado. Este endpoint permite registrar una cita especificando el ID del asegurado, el horario, el país y el estado inicial de la cita. Es útil para agendar consultas, exámenes o cualquier evento relacionado con la gestión de citas.
+  
+    **Campos requeridos:**
+    - `insuredId`: ID único del asegurado
+    - `scheduleId`: ID del horario seleccionado
+    - `countryISO`: Código ISO del país (por ejemplo, "PE")
+    - `status`: Estado inicial de la cita (por ejemplo, "pending")
+  
+    El endpoint retorna un identificador único de la cita creada y el estado de la operación.
+  tags:
+    - Appointment
+  requestBody:
+    $ref: '../components/requestBodies/AppointmentBody.yaml'
+  responses:
+    '200':
+      $ref: '../components/responses/AppointmentCreated.yaml'
+    '404':
+      $ref: '../components/responses/NotFoundResponse.yaml'

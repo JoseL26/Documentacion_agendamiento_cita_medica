@@ -1,0 +1,8 @@
+description: Datos de la cita
+content:
+  application/json:
+    example:
+      appointmentId: "12345"
+      insuredId: "abcde"
+      date: "2025-11-11T10:00:00Z"
+      status: "confirmed"

@@ -1,0 +1,15 @@
+get:
+  summary: Obtener cita por insuredId
+  description: |
+    Recupera la información detallada de una cita (appointment) asociada a un asegurado específico. Proporciona los datos de la cita, incluyendo fecha, estado y otros detalles relevantes, a partir del identificador único del asegurado (`insuredId`).
+    
+    Este endpoint es útil para consultar el estado y los datos de una cita previamente registrada.
+  tags:
+    - Appointment
+  parameters:
+    - $ref: '../components/parameters/InsuredId.yaml'
+  responses:
+    '200':
+      $ref: '../components/responses/AppointmentData.yaml'
+    '404':
+      $ref: '../components/responses/NotFoundResponse.yaml'
